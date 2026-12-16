@@ -1,0 +1,34 @@
+{
+  "name": "image-to-base64",
+  "version": "1.0.0",
+  "description": "Image to Base64 converter and Base64 to image decoder. Create data URIs, CSS background and HTML img snippets, convert many images at once, and decode Base64 back to a downloadable image. Runs entirely in the browser.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "image to base64",
+    "base64 to image",
+    "base64 encoder",
+    "base64 decoder",
+    "data uri",
+    "data url",
+    "css background image",
+    "svg data uri"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/image-to-base64/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/image-to-base64.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/image-to-base64/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
