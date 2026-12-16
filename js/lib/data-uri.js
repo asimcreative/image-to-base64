@@ -207,7 +207,9 @@ function stripTrailingWrapper(text) {
   let out = text;
   for (let guard = 0; guard < 4; guard++) {
     const before = out;
-    out = out.replace(/[\s;,]+$/, '');
+    out = out.replace(/[\s;]+$/, '');
+    // A trailing comma is a list separator, unless it is the data URI's own comma.
+    if (out.endsWith(',') && out.indexOf(',') < out.length - 1) out = out.slice(0, -1);
     if (/["'`>]$/.test(out)) out = out.slice(0, -1);
     const open = out.match(/\(/g)?.length ?? 0;
     const close = out.match(/\)/g)?.length ?? 0;

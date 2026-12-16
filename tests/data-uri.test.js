@@ -119,3 +119,8 @@ test('extractCandidate trims quotes around bare Base64', () => {
   assert.equal(extractCandidate("'aGVsbG8=',"), 'aGVsbG8=');
   assert.equal(extractCandidate('aGVs\nbG8='), 'aGVs\nbG8=');
 });
+
+test('extractCandidate keeps the comma of an empty data URI but drops list commas', () => {
+  assert.equal(extractCandidate('data:image/png;base64,'), 'data:image/png;base64,');
+  assert.equal(extractCandidate('data:image/gif;base64,R0lG",'), 'data:image/gif;base64,R0lG');
+});
