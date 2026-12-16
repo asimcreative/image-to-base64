@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   FORMATS,
+  altFromName,
   batchCss,
   batchJson,
   buildSnippet,
@@ -129,4 +130,11 @@ test('batchJson maps file names to data URIs', () => {
     image: GIF,
   });
   assert.ok(json.endsWith('}\n'));
+});
+
+test('altFromName', () => {
+  assert.equal(altFromName('team-photo_2024.jpg'), 'team photo 2024');
+  assert.equal(altFromName('logo@2x.png'), 'logo');
+  assert.equal(altFromName('icons/arrow--right.svg'), 'arrow right');
+  assert.equal(altFromName('README'), 'README');
 });

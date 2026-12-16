@@ -88,6 +88,19 @@ export function cssClassName(fileName, prefix = 'img') {
 }
 
 /**
+ * Default alt text from a file name: "team-photo_2024.jpg" -> "team photo 2024".
+ *
+ * @param {string} fileName
+ */
+export function altFromName(fileName) {
+  return stripExtension(fileName)
+    .replace(/[-_.+]+/g, ' ')
+    .replace(/@\d+x\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
  * Makes names unique by adding -2, -3 ... to repeats.
  *
  * @param {string[]} names

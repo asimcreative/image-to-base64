@@ -43,11 +43,12 @@ export function formatCount(n) {
 /**
  * @param {number} byteLength
  * @param {string} mime
+ * @param {number} [dataUriLength] actual length when the data URI is not
+ *   Base64 (URL-encoded SVG)
  * @returns {EncodeStats}
  */
-export function encodeStats(byteLength, mime) {
+export function encodeStats(byteLength, mime, dataUriLength = `data:${mime};base64,`.length + encodedLength(byteLength)) {
   const base64Length = encodedLength(byteLength);
-  const dataUriLength = `data:${mime};base64,`.length + base64Length;
   const extraBytes = dataUriLength - byteLength;
   const overheadPercent = byteLength === 0 ? 0 : Math.round((extraBytes / byteLength) * 1000) / 10;
   return { bytes: byteLength, base64Length, dataUriLength, extraBytes, overheadPercent };

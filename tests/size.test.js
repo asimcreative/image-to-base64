@@ -49,3 +49,11 @@ test('inlineAdvice levels', () => {
   assert.equal(inlineAdvice(20 * 1024 + 1).level, 'large');
   assert.match(inlineAdvice(100_000).message, /cannot be cached separately/);
 });
+
+test('encodeStats accepts the real length of a URL-encoded data URI', () => {
+  const stats = encodeStats(200, 'image/svg+xml', 180);
+  assert.equal(stats.dataUriLength, 180);
+  assert.equal(stats.extraBytes, -20);
+  assert.equal(stats.overheadPercent, -10);
+  assert.equal(stats.base64Length, 268);
+});
