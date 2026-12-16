@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image to Base64 Converter and Base64 to Image Decoder (Data URI, CSS, HTML)</title>
+  <meta name="description" content="Free image to Base64 converter: turn PNG, JPG, GIF, WebP, SVG, ICO, BMP and AVIF into Base64 data URIs, CSS background and HTML img code, in batches. Decode Base64 back to an image and download it. Runs offline in your browser.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://asimcreative.github.io/image-to-base64/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Image to Base64 by Asim Saleem">
+  <meta property="og:title" content="Image to Base64 Converter and Base64 to Image Decoder">
+  <meta property="og:description" content="Convert images to Base64 data URIs, CSS and HTML snippets, many at once, and decode Base64 back to a downloadable image. Nothing is uploaded.">
+  <meta property="og:url" content="https://asimcreative.github.io/image-to-base64/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Image to Base64 Converter and Base64 to Image Decoder">
+  <meta name="twitter:description" content="Images to Base64 data URIs, CSS and HTML snippets, and Base64 back to images. Works offline; nothing is uploaded.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Image to Base64 Converter",
+    "url": "https://asimcreative.github.io/image-to-base64/",
+    "description": "Convert images to Base64 data URIs and decode Base64 back to images, entirely in the browser.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "isAccessibleForFree": true,
+    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved or system theme before first paint to avoid a flash.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('i2b-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-logo" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="m3.5 16 4.5-4.5 3.5 3.5 2.5-2.5 6.5 6.5"/><circle cx="15.5" cy="9" r="1.6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11.5" height="11.5" rx="2.5"/><path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5L17.5 7M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.4A8.5 8.5 0 1 1 10.6 3.5a6.6 6.6 0 0 0 9.9 9.9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.4-1.7M2 9.4a15 15 0 0 1 4.3-2.8M22 9.4A15 15 0 0 0 11 5.6M12 20h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5 3 8l9 4.5L21 8l-9-4.5Z"/><path d="m3 12 9 4.5 9-4.5M3 16l9 4.5 9-4.5"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3.5 7.5 7 11M3.5 7.5h13M17 13l3.5 3.5L17 20M20.5 16.5h-13"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#tool">Skip to the converter</a>
+
+  <noscript>
+    <div class="noscript-banner">This tool needs JavaScript. Everything runs locally in your browser; nothing is uploaded.</div>
+  </noscript>
+
+  <div class="file-banner" id="file-banner" hidden>
+    This page uses JavaScript modules, which browsers do not load from <code>file://</code>.
+    Run <code>npx serve .</code> in this folder and open the address it prints.
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Image to Base64, home">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span>
+        <span class="brand-name">Image to Base64 <span>by Asim Saleem</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="icon-btn" href="https://github.com/asimcreative/image-to-base64" aria-label="Source code on GitHub">
+          <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        </a>
+        <button class="icon-btn theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free and open source</p>
+      <h1 id="hero-title">Image to <span class="accent">Base64</span> converter</h1>
+      <p class="lede">
+        Turn images into Base64 data URIs with ready-to-paste CSS, HTML, Markdown and JSON, or decode Base64 back
+        to an image you can download. Drop one file or fifty.
+      </p>
+      <ul class="chips" aria-label="Highlights">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Nothing is uploaded</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg> Works offline</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Batch convert</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg> Base64 to image too</li>
+      </ul>
+    </section>
+
+    <div class="wrap">
+      <section class="panel tool" id="tool" aria-label="Converter" tabindex="-1">
+        <div class="tabs" role="tablist" aria-label="Direction">
+          <button class="tab" type="button" role="tab" id="tab-encode" aria-controls="panel-encode" aria-selected="true">
+            <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Image to Base64
+          </button>
+          <button class="tab" type="button" role="tab" id="tab-decode" aria-controls="panel-decode" aria-selected="false" tabindex="-1">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Base64 to Image
+          </button>
+        </div>
+
+        <!-- Encode -->
+        <div class="tab-panel" role="tabpanel" id="panel-encode" aria-labelledby="tab-encode">
+          <div class="dropzone" id="dropzone">
+            <svg class="icon dropzone-icon" aria-hidden="true"><use href="#i-upload"/></svg>
+            <p class="dropzone-title">Drop images here, or paste with <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>V</kbd></p>
+            <p class="dropzone-sub">PNG, JPG, GIF, WebP, SVG, ICO, BMP, AVIF. Several files at once are fine.</p>
+            <label class="btn btn-primary file-btn">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+              <span>Choose images</span>
+              <input type="file" id="file-input" class="sr-only" multiple
+                accept="image/*,.svg,.ico,.cur,.avif,.heic,.heif,.webp,.bmp,.jfif">
+            </label>
+            <button class="btn btn-ghost" type="button" id="sample-btn">Try a sample</button>
+          </div>
+
+          <div class="batch" id="batch" hidden>
+            <div class="batch-head">
+              <h2 class="batch-title" id="batch-title">Images</h2>
+              <div class="batch-actions">
+                <button class="btn btn-ghost btn-sm" type="button" id="copy-all-css"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy all as CSS</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="copy-all-json"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy all as JSON</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="download-css"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>.css</button>
+                <button class="btn btn-ghost btn-sm" type="button" id="download-json"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>.json</button>
+                <button class="btn btn-ghost btn-sm btn-danger" type="button" id="clear-all"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Clear</button>
+              </div>
+            </div>
+            <ul class="file-list" id="file-list" aria-labelledby="batch-title"></ul>
+          </div>
+
+          <div class="detail" id="detail" hidden>
+            <div class="detail-grid">
+              <figure class="preview">
+                <div class="checker"><img id="preview-img" alt=""></div>
+                <figcaption id="preview-caption"></figcaption>
+              </figure>
+
+              <div class="detail-info">
+                <dl class="stats" id="stats">
+                  <div><dt>Type</dt><dd id="stat-type">-</dd></div>
+                  <div><dt>Dimensions</dt><dd id="stat-dims">-</dd></div>
+                  <div><dt>File size</dt><dd id="stat-bytes">-</dd></div>
+                  <div><dt>Base64</dt><dd id="stat-b64">-</dd></div>
+                  <div><dt>Data URI</dt><dd id="stat-uri">-</dd></div>
+                  <div><dt>Overhead</dt><dd id="stat-overhead">-</dd></div>
+                </dl>
+                <p class="advice" id="advice"></p>
+                <ul class="messages" id="encode-messages"></ul>
+              </div>
+            </div>
+
+            <form class="options" id="encode-options" novalidate>
+              <div class="field">
+                <label for="alt-text">Alt text</label>
+                <input type="text" id="alt-text" autocomplete="off" spellcheck="true" placeholder="Describe the image">
+              </div>
+              <div class="field">
+                <label for="css-selector">CSS selector</label>
+                <input type="text" id="css-selector" autocomplete="off" spellcheck="false" placeholder=".logo">
+              </div>
+              <div class="field" id="svg-mode-field" hidden>
+                <label for="svg-mode">SVG encoding</label>
+                <select id="svg-mode" aria-describedby="svg-mode-hint">
+                  <option value="url">URL-encoded (smaller)</option>
+                  <option value="base64">Base64</option>
+                </select>
+                <p class="hint" id="svg-mode-hint">URL-encoded SVG is usually smaller and stays readable.</p>
+              </div>
+              <div class="field checks">
+                <label class="check"><input type="checkbox" id="include-size" checked> <span>Add width and height</span></label>
+                <label class="check"><input type="checkbox" id="wrap-lines"> <span>Wrap Base64 at 76 characters</span></label>
+              </div>
+            </form>
+
+            <div class="output">
+              <div class="formats" role="radiogroup" aria-label="Output format" id="formats">
+                <label><input type="radio" name="format" value="data-uri" checked><span>Data URI</span></label>
+                <label><input type="radio" name="format" value="base64"><span>Base64</span></label>
+                <label><input type="radio" name="format" value="css"><span>CSS</span></label>
+                <label><input type="radio" name="format" value="html"><span>HTML</span></label>
+                <label><input type="radio" name="format" value="markdown"><span>Markdown</span></label>
+                <label><input type="radio" name="format" value="json"><span>JSON</span></label>
+              </div>
+              <label for="output-text" class="sr-only">Output</label>
+              <textarea id="output-text" class="code" readonly spellcheck="false" rows="8"></textarea>
+              <p class="hint" id="output-note"></p>
+              <div class="output-actions">
+                <span class="output-length" id="output-length"></span>
+                <button class="btn btn-ghost" type="button" id="download-output"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download .txt</button>
+                <button class="btn btn-primary" type="button" id="copy-output"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decode -->
+        <div class="tab-panel" role="tabpanel" id="panel-decode" aria-labelledby="tab-decode" hidden>
+          <div class="field">
+            <label for="decode-input">Base64 or data URI</label>
+            <textarea id="decode-input" class="code" spellcheck="false" rows="8" aria-describedby="decode-hint"
+              placeholder="data:image/png;base64,iVBORw0KGgo...  or just  iVBORw0KGgo..."></textarea>
+            <p class="hint" id="decode-hint">
+              Line breaks, URL-safe characters (<code>-</code> <code>_</code>), missing padding and wrappers such as
+              <code>url("...")</code> or <code>src="..."</code> are handled for you.
+            </p>
+          </div>
+          <div class="decode-actions">
+            <button class="btn btn-ghost" type="button" id="decode-sample">Try a sample</button>
+            <button class="btn btn-ghost" type="button" id="decode-clear"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Clear</button>
+          </div>
+
+          <p class="status" id="decode-status" role="status" aria-live="polite"></p>
+
+          <div class="detail" id="decode-result" hidden>
+            <div class="detail-grid">
+              <figure class="preview">
+                <div class="checker"><img id="decode-img" alt="Decoded image preview"></div>
+                <figcaption id="decode-caption"></figcaption>
+              </figure>
+              <div class="detail-info">
+                <dl class="stats">
+                  <div><dt>Type</dt><dd id="dec-type">-</dd></div>
+                  <div><dt>Dimensions</dt><dd id="dec-dims">-</dd></div>
+                  <div><dt>File size</dt><dd id="dec-bytes">-</dd></div>
+                  <div><dt>Input</dt><dd id="dec-source">-</dd></div>
+                </dl>
+                <ul class="messages" id="decode-messages"></ul>
+                <div class="field">
+                  <label for="decode-name">File name</label>
+                  <div class="name-row">
+                    <input type="text" id="decode-name" value="image" autocomplete="off" spellcheck="false">
+                    <span class="ext" id="decode-ext">.png</span>
+                  </div>
+                </div>
+                <div class="decode-buttons">
+                  <button class="btn btn-primary" type="button" id="decode-download"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download image</button>
+                  <button class="btn btn-ghost" type="button" id="decode-copy-uri"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy clean data URI</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="wrap info">
+      <section class="panel" aria-labelledby="how-title">
+        <h2 id="how-title">How to use</h2>
+        <ol class="steps">
+          <li>Drop images on the box, paste one from the clipboard, or press <strong>Choose images</strong>.</li>
+          <li>Pick an image in the list to see its preview, size figures and code.</li>
+          <li>Choose <strong>Data URI</strong>, <strong>Base64</strong>, <strong>CSS</strong>, <strong>HTML</strong>, <strong>Markdown</strong> or <strong>JSON</strong>, then copy or download it.</li>
+          <li>Several images? <strong>Copy all as CSS</strong> gives one class per file; <strong>Copy all as JSON</strong> maps file names to data URIs.</li>
+          <li>To go the other way, open <strong>Base64 to Image</strong>, paste the text and download the file.</li>
+        </ol>
+      </section>
+
+      <section class="panel" aria-labelledby="when-title">
+        <h2 id="when-title">When to inline an image</h2>
+        <p>
+          Base64 makes data about a third larger. Inlining saves an HTTP request, so it pays off for small icons,
+          logos and placeholders, roughly under 4 KB, and for single-file pages, HTML emails and JSON APIs.
+        </p>
+        <p>
+          For larger photos a normal file is better: the browser can cache it on its own, load it lazily and decode it
+          off the main thread. Gzip and Brotli win back part of the overhead on text files, but not all of it.
+        </p>
+      </section>
+
+      <section class="panel" aria-labelledby="privacy-title">
+        <h2 id="privacy-title">Private by design</h2>
+        <p>
+          Files are read with the browser's File API and encoded by code on this page. Nothing is uploaded, logged or
+          stored, there are no trackers or external requests, and the page keeps working offline.
+        </p>
+        <p>
+          Decoded images are shown in an <code>&lt;img&gt;</code> element, so scripts inside an SVG never run.
+          The file type is detected from the bytes, not from what the text claims.
+        </p>
+      </section>
+    </div>
+
+    <section class="wrap faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <details>
+        <summary>What is a data URI?</summary>
+        <p>
+          A data URI puts a file inside a URL: <code>data:image/png;base64,iVBORw0KGgo...</code>. You can use it anywhere
+          a normal image URL works, such as <code>&lt;img src&gt;</code>, CSS <code>url()</code> or a JSON field.
+        </p>
+      </details>
+      <details>
+        <summary>Why is the Base64 bigger than my image?</summary>
+        <p>
+          Base64 stores every 3 bytes as 4 text characters, so the result is about 33% larger, plus the short
+          <code>data:image/...;base64,</code> prefix. The size panel shows the exact figures for each file.
+        </p>
+      </details>
+      <details>
+        <summary>Should I use Base64 or URL-encoded SVG?</summary>
+        <p>
+          For SVG, URL-encoding is usually smaller because the markup is already text. Choose Base64 if a tool
+          you paste into does not accept the URL-encoded form.
+        </p>
+      </details>
+      <details>
+        <summary>Why does my Markdown image not show on GitHub?</summary>
+        <p>
+          GitHub and many other Markdown viewers remove <code>data:</code> URLs from images for safety. The Markdown
+          output works in editors and static site tools that allow them.
+        </p>
+      </details>
+      <details>
+        <summary>My Base64 will not decode. What can I check?</summary>
+        <p>
+          The error names the first character that is not Base64 and its position. Common causes are text cut off
+          while copying, or a <code>%</code> escape left in. Line breaks, missing <code>=</code> padding and the URL-safe
+          alphabet are fixed for you.
+        </p>
+      </details>
+      <details>
+        <summary>Which formats can I decode?</summary>
+        <p>
+          PNG, JPEG, GIF, WebP, AVIF, SVG, BMP and ICO show a preview. HEIC, TIFF and JPEG XL are recognised and can be
+          downloaded, though most browsers cannot show them.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="privacy">
+        <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+        <span>Your images never leave this page. No uploads and no tracking.</span>
+      </p>
+      <p>
+        Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a>
+        &middot; <a href="https://github.com/asimcreative/image-to-base64">Source on GitHub</a>
+        &middot; MIT License
+      </p>
+    </div>
+  </footer>
+
+  <div class="drop-overlay" id="drop-overlay" aria-hidden="true">
+    <div class="drop-overlay-inner">
+      <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+      <p>Drop to convert</p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('file-banner').hidden = false;
+    }
+  </script>
+</body>
+</html>
