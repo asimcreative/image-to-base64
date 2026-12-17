@@ -121,23 +121,17 @@ tests/              node:test suites and byte fixtures
 
 ## FAQ
 
-**Is my image uploaded anywhere?**
-No. Files are read with the browser's File API and encoded by code on this page. There is no server side at all.
+**Is my image uploaded anywhere?** No. Files are read with the browser's File API and encoded by code on this page. There is no server side at all.
 
-**Why is the Base64 version bigger?**
-Base64 stores every 3 bytes as 4 characters, so it is about 33% larger, plus the `data:image/...;base64,` prefix. Gzip and Brotli win back part of that on text files.
+**Why is the Base64 version bigger?** Base64 stores every 3 bytes as 4 characters, so it is about 33% larger, plus the `data:image/...;base64,` prefix. Gzip and Brotli win back part of that on text files.
 
-**When should I inline an image as a data URI?**
-For small icons, logos and placeholders (roughly under 4 KB), single-file HTML pages, HTML emails and JSON payloads. For larger images a normal file is better because the browser can cache it separately and load it lazily.
+**When should I inline an image as a data URI?** For small icons, logos and placeholders (roughly under 4 KB), single-file HTML pages, HTML emails and JSON payloads. For larger images a normal file is better because the browser can cache it separately and load it lazily.
 
-**Why does a data URI image not show in my GitHub README?**
-GitHub removes `data:` URLs from images for safety. Commit the image file and link to it instead.
+**Why does a data URI image not show in my GitHub README?** GitHub removes `data:` URLs from images for safety. Commit the image file and link to it instead.
 
-**Which browsers are supported?**
-Current Chrome, Edge, Firefox and Safari. AVIF previews need a browser with AVIF support; HEIC, TIFF and JPEG XL are recognised and can be downloaded, but usually not previewed.
+**Which browsers are supported?** Current Chrome, Edge, Firefox and Safari. AVIF previews need a browser with AVIF support; HEIC, TIFF and JPEG XL are recognised and can be downloaded, but usually not previewed.
 
-**Is there a size limit?**
-Files up to 50 MB are accepted. Very long output is shown as a preview in the text box, while Copy and Download always give the full text.
+**Is there a size limit?** Files up to 50 MB are accepted. Very long output is shown as a preview in the text box, while Copy and Download always give the full text.
 
 ## License
 
