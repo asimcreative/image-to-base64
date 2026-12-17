@@ -229,11 +229,11 @@ p {
   stroke-linejoin: round;
 }
 
+/* Full width on every screen, with side padding only. */
 .wrap {
   width: 100%;
-  max-width: 1120px;
   margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 32px);
+  padding-inline: clamp(16px, 3vw, 48px);
 }
 
 .file-banner,
@@ -379,7 +379,7 @@ p {
 }
 
 .hero h1 {
-  max-width: 18ch;
+  max-width: 22ch;
   margin: 18px auto 0;
   font-size: clamp(2rem, 5.4vw, 3.4rem);
   font-weight: 750;
@@ -432,7 +432,7 @@ p {
 
 .info {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 20px;
   margin-top: 20px;
 }
@@ -871,7 +871,7 @@ p {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
   gap: 8px;
   margin: 0;
 }
@@ -1212,18 +1212,19 @@ textarea:focus-visible {
   font-size: clamp(1.3rem, 3vw, 1.6rem);
 }
 
-.faq details {
-  border-bottom: 1px solid var(--border);
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
+  gap: 16px;
 }
 
-.faq summary {
-  padding: 14px 0;
+.faq h3 {
+  margin-bottom: 8px;
+  font-size: 1rem;
   font-weight: 650;
-  cursor: pointer;
 }
 
-.faq details p {
-  padding-bottom: 14px;
+.faq p {
   color: var(--text-muted);
 }
 
@@ -1285,12 +1286,6 @@ textarea:focus-visible {
 }
 
 /* ---------- Responsive ---------- */
-
-@media (max-width: 960px) {
-  .info {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 @media (max-width: 720px) {
   .detail-grid {

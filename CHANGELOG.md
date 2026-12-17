@@ -1,33 +1,19 @@
 # Changelog
 
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
-[Semantic Versioning](https://semver.org/).
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
 ## 1.0.0 - 2026-12-16
 
 ### Added
 
-- Image to Base64 for PNG, JPEG, GIF, WebP, AVIF, SVG, ICO/CUR and BMP (HEIC,
-  TIFF and JPEG XL without preview) from a file picker, drag and drop anywhere
-  on the page, or the clipboard.
-- Output as data URI, plain Base64 (optional 76-character lines), CSS
-  background rule, HTML `<img>` with alt and size, Markdown image and JSON
-  string, each escaped for its context.
+- Image to Base64 for PNG, JPEG, GIF, WebP, AVIF, SVG, ICO/CUR and BMP (HEIC, TIFF and JPEG XL without preview) from a file picker, drag and drop anywhere on the page, or the clipboard.
+- Output as data URI, plain Base64 (optional 76-character lines), CSS background rule, HTML `<img>` with alt and size, Markdown image and JSON string, each escaped for its context.
 - URL-encoded SVG data URIs as a smaller alternative to Base64.
-- Batch mode with per-image copy, "copy all" as CSS classes or a JSON map,
-  and `.css` / `.json` downloads.
+- Batch mode with per-image copy, "copy all" as CSS classes or a JSON map, and `.css` / `.json` downloads.
 - Size statistics with overhead percentage and inlining advice.
-- MIME type detection from magic bytes, with warnings when a file name or
-  data URI claims a different type.
-- Width and height read from PNG, GIF, JPEG, WebP, BMP, ICO, AVIF/HEIC and
-  SVG headers.
-- Base64 to image decoder that accepts whitespace, missing padding, the
-  URL-safe alphabet, percent escapes, URL-encoded SVG and wrappers such as
-  `url("...")` or `src="..."`, with preview, details, a correctly named
-  download and a clean data URI copy.
+- MIME type detection from magic bytes, with warnings when a file name or data URI claims a different type.
+- Width and height read from PNG, GIF, JPEG, WebP, BMP, ICO, AVIF/HEIC and SVG headers.
+- Base64 to image decoder that accepts whitespace, missing padding, the URL-safe alphabet, percent escapes, URL-encoded SVG and wrappers such as `url("...")` or `src="..."`, with preview, details, a correctly named download and a clean data URI copy.
 - Byte-safe Base64 encoder and decoder working on `Uint8Array`, in chunks.
-- Dark and light themes, responsive layout down to 360px, accessible tabs,
-  screen reader announcements, high contrast and reduced motion support.
-- Unit tests for every module in `js/lib` with `node:test` and inline byte
-  fixtures.
+- Dark and light themes, responsive layout down to 360px, accessible tabs, screen reader announcements, high contrast and reduced motion support.
+- Unit tests for every module in `js/lib` with `node:test` and inline byte fixtures.

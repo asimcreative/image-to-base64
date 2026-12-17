@@ -1,10 +1,12 @@
-# Image to Base64 Converter & Base64 to Image Decoder
+# Image to Base64 Converter: free online image to Base64 and Base64 to image tool
 
-Free, open-source **image to Base64 converter** that turns PNG, JPG, GIF, WebP, SVG, ICO, BMP and AVIF files into Base64 strings and **data URIs**, with ready-to-paste CSS `background-image`, HTML `<img>`, Markdown and JSON code. It also works the other way: paste Base64 or a data URI and download the **Base64 to image** result with the right file extension. Convert many images at once. A single static page that runs entirely in your browser; nothing is uploaded.
+Image to Base64 Converter is a free, open-source online tool for web developers and email designers that turns PNG, JPG, GIF, WebP, SVG, ICO, BMP and AVIF files into Base64 strings and **data URIs**, with ready-to-paste CSS `background-image`, HTML `<img>`, Markdown and JSON code. It also works the other way: paste Base64 or a data URI and download the **Base64 to image** result with the right file extension. It is a single static page built by [Muhammad Asim Saleem](https://www.asimsaleem.dev) that runs entirely in your browser; nothing is uploaded.
 
-**Live demo:** https://asimcreative.github.io/image-to-base64/
+**Live tool:** https://asimcreative.github.io/image-to-base64/ · **Run locally:** `git clone https://github.com/asimcreative/image-to-base64.git && cd image-to-base64 && npx serve .`
 
 [![CI](https://github.com/asimcreative/image-to-base64/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/image-to-base64/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-00a67d) ![No build step](https://img.shields.io/badge/build-none-00a67d) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-00a67d) ![Tests: node --test](https://img.shields.io/badge/tests-node%20--test-00a67d)
+
+![Image to Base64 Converter: two images in the batch list, size figures for the selected PNG and its data URI ready to copy](docs/screenshot.png)
 
 ## Features
 
@@ -117,30 +119,41 @@ js/main.js          wiring: tabs, drag and drop, paste
 js/lib/             pure, tested logic (Base64, data URIs, sniffing, sizes, snippets)
 js/ui/              DOM code for the encoder, decoder, tabs and theme
 tests/              node:test suites and byte fixtures
+docs/screenshot.png screenshot for this README and link previews
 ```
 
 ## FAQ
 
-**Is my image uploaded anywhere?**
+### Is this image to Base64 converter free?
+
+Yes. It is free and open source under the MIT License, with no sign-up and no ads.
+
+### Is my image uploaded anywhere?
+
 No. Files are read with the browser's File API and encoded by code on this page. There is no server side at all.
 
-**Why is the Base64 version bigger?**
+### Why is the Base64 version bigger?
+
 Base64 stores every 3 bytes as 4 characters, so it is about 33% larger, plus the `data:image/...;base64,` prefix. Gzip and Brotli win back part of that on text files.
 
-**When should I inline an image as a data URI?**
+### When should I inline an image as a data URI?
+
 For small icons, logos and placeholders (roughly under 4 KB), single-file HTML pages, HTML emails and JSON payloads. For larger images a normal file is better because the browser can cache it separately and load it lazily.
 
-**Why does a data URI image not show in my GitHub README?**
+### Why does a data URI image not show in my GitHub README?
+
 GitHub removes `data:` URLs from images for safety. Commit the image file and link to it instead.
 
-**Which browsers are supported?**
+### Which browsers are supported?
+
 Current Chrome, Edge, Firefox and Safari. AVIF previews need a browser with AVIF support; HEIC, TIFF and JPEG XL are recognised and can be downloaded, but usually not previewed.
 
-**Is there a size limit?**
+### Is there a size limit?
+
 Files up to 50 MB are accepted. Very long output is shown as a preview in the text box, while Copy and Download always give the full text.
 
 ## License
 
 [MIT](LICENSE) © 2026 Muhammad Asim Saleem
 
-Built by [Asim Saleem](https://www.asimsaleem.dev)
+Built by [Muhammad Asim Saleem](https://www.asimsaleem.dev)

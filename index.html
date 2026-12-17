@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Image to Base64 Converter and Base64 to Image Decoder (Data URI, CSS, HTML)</title>
-  <meta name="description" content="Free image to Base64 converter: turn PNG, JPG, GIF, WebP, SVG, ICO, BMP and AVIF into Base64 data URIs, CSS background and HTML img code, in batches. Decode Base64 back to an image and download it. Runs offline in your browser.">
+  <title>Image to Base64 Converter Online (and Base64 to Image)</title>
+  <meta name="description" content="Free image to Base64 converter: turn PNG, JPG, SVG, WebP and more into data URIs, CSS and HTML code, or decode Base64 to an image. Nothing is uploaded.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#030807" media="(prefers-color-scheme: dark)">
@@ -14,13 +14,18 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Image to Base64 by Asim Saleem">
-  <meta property="og:title" content="Image to Base64 Converter and Base64 to Image Decoder">
+  <meta property="og:title" content="Image to Base64 Converter Online (and Base64 to Image)">
   <meta property="og:description" content="Convert images to Base64 data URIs, CSS and HTML snippets, many at once, and decode Base64 back to a downloadable image. Nothing is uploaded.">
   <meta property="og:url" content="https://asimcreative.github.io/image-to-base64/">
+  <meta property="og:image" content="https://asimcreative.github.io/image-to-base64/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Image to Base64 Converter showing a converted image with its data URI, size figures and output formats">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Image to Base64 Converter and Base64 to Image Decoder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image to Base64 Converter Online (and Base64 to Image)">
   <meta name="twitter:description" content="Images to Base64 data URIs, CSS and HTML snippets, and Base64 back to images. Works offline; nothing is uploaded.">
+  <meta name="twitter:image" content="https://asimcreative.github.io/image-to-base64/docs/screenshot.png">
 
   <script type="application/ld+json">
   {
@@ -28,11 +33,77 @@
     "@type": "WebApplication",
     "name": "Image to Base64 Converter",
     "url": "https://asimcreative.github.io/image-to-base64/",
-    "description": "Convert images to Base64 data URIs and decode Base64 back to images, entirely in the browser.",
+    "description": "Free image to Base64 converter. Turns PNG, JPG, GIF, WebP, SVG, ICO, BMP and AVIF images into Base64 data URIs with CSS, HTML, Markdown and JSON code, in batches, and decodes Base64 back to a downloadable image. Runs entirely in the browser.",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
+    "operatingSystem": "Any (web browser)",
+    "browserRequirements": "Requires JavaScript",
     "isAccessibleForFree": true,
-    "author": { "@type": "Person", "name": "Muhammad Asim Saleem", "url": "https://www.asimsaleem.dev" }
+    "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+    "image": "https://asimcreative.github.io/image-to-base64/docs/screenshot.png",
+    "codeRepository": "https://github.com/asimcreative/image-to-base64",
+    "license": "https://opensource.org/licenses/MIT",
+    "author": {
+      "@type": "Person",
+      "name": "Muhammad Asim Saleem",
+      "url": "https://www.asimsaleem.dev",
+      "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this image to Base64 converter free and private?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It is free and open source, and your images never leave this page: files are read with the browser's File API and encoded by code on the page, with no uploads, no tracking and no external requests."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a data URI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A data URI puts a file inside a URL: data:image/png;base64,iVBORw0KGgo.... You can use it anywhere a normal image URL works, such as <img src>, CSS url() or a JSON field."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is the Base64 bigger than my image?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Base64 stores every 3 bytes as 4 text characters, so the result is about 33% larger, plus the short data:image/...;base64, prefix. The size panel shows the exact figures for each file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I use Base64 or URL-encoded SVG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For SVG, URL-encoding is usually smaller because the markup is already text. Choose Base64 if a tool you paste into does not accept the URL-encoded form."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does my Markdown image not show on GitHub?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GitHub and many other Markdown viewers remove data: URLs from images for safety. The Markdown output works in editors and static site tools that allow them."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My Base64 will not decode. What can I check?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The error names the first character that is not Base64 and its position. Common causes are text cut off while copying, or a % escape left in. Line breaks, missing = padding and the URL-safe alphabet are fixed for you. PNG, JPEG, GIF, WebP, AVIF, SVG, BMP and ICO show a preview. HEIC, TIFF and JPEG XL are recognised and can be downloaded, though most browsers cannot show them."
+        }
+      }
+    ]
   }
   </script>
 
@@ -102,11 +173,8 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Free and open source</p>
-      <h1 id="hero-title">Image to <span class="accent">Base64</span> converter</h1>
-      <p class="lede">
-        Turn images into Base64 data URIs with ready-to-paste CSS, HTML, Markdown and JSON, or decode Base64 back
-        to an image you can download. Drop one file or fifty.
-      </p>
+      <h1 id="hero-title">Image to <span class="accent">Base64</span> Converter</h1>
+      <p class="lede">A free online image to Base64 converter. Turn PNG, JPG, SVG, WebP and other images into Base64 data URIs with ready-to-paste CSS, HTML, Markdown and JSON, or decode Base64 back to an image you can download. Drop one file or fifty; nothing is uploaded.</p>
       <ul class="chips" aria-label="Highlights">
         <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Nothing is uploaded</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-wifi-off"/></svg> Works offline</li>
@@ -305,53 +373,42 @@
           The file type is detected from the bytes, not from what the text claims.
         </p>
       </section>
+
+      <section class="panel" aria-labelledby="about-title">
+        <h2 id="about-title">About this tool</h2>
+        <p>Image to Base64 Converter is a free, open-source tool by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a> for web developers and email designers who need images inline in HTML, CSS or JSON.</p>
+        <p>It is a single static page with tested, dependency-free code. The <a href="https://github.com/asimcreative/image-to-base64">source code is on GitHub</a> under the MIT License.</p>
+      </section>
     </div>
 
-    <section class="wrap faq" aria-labelledby="faq-title">
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">Frequently asked questions</h2>
-      <details>
-        <summary>What is a data URI?</summary>
-        <p>
-          A data URI puts a file inside a URL: <code>data:image/png;base64,iVBORw0KGgo...</code>. You can use it anywhere
-          a normal image URL works, such as <code>&lt;img src&gt;</code>, CSS <code>url()</code> or a JSON field.
-        </p>
-      </details>
-      <details>
-        <summary>Why is the Base64 bigger than my image?</summary>
-        <p>
-          Base64 stores every 3 bytes as 4 text characters, so the result is about 33% larger, plus the short
-          <code>data:image/...;base64,</code> prefix. The size panel shows the exact figures for each file.
-        </p>
-      </details>
-      <details>
-        <summary>Should I use Base64 or URL-encoded SVG?</summary>
-        <p>
-          For SVG, URL-encoding is usually smaller because the markup is already text. Choose Base64 if a tool
-          you paste into does not accept the URL-encoded form.
-        </p>
-      </details>
-      <details>
-        <summary>Why does my Markdown image not show on GitHub?</summary>
-        <p>
-          GitHub and many other Markdown viewers remove <code>data:</code> URLs from images for safety. The Markdown
-          output works in editors and static site tools that allow them.
-        </p>
-      </details>
-      <details>
-        <summary>My Base64 will not decode. What can I check?</summary>
-        <p>
-          The error names the first character that is not Base64 and its position. Common causes are text cut off
-          while copying, or a <code>%</code> escape left in. Line breaks, missing <code>=</code> padding and the URL-safe
-          alphabet are fixed for you.
-        </p>
-      </details>
-      <details>
-        <summary>Which formats can I decode?</summary>
-        <p>
-          PNG, JPEG, GIF, WebP, AVIF, SVG, BMP and ICO show a preview. HEIC, TIFF and JPEG XL are recognised and can be
-          downloaded, though most browsers cannot show them.
-        </p>
-      </details>
+      <div class="faq-grid">
+        <div class="panel">
+          <h3>Is this image to Base64 converter free and private?</h3>
+          <p>Yes. It is free and open source, and your images never leave this page: files are read with the browser&#39;s File API and encoded by code on the page, with no uploads, no tracking and no external requests.</p>
+        </div>
+        <div class="panel">
+          <h3>What is a data URI?</h3>
+          <p>A data URI puts a file inside a URL: <code>data:image/png;base64,iVBORw0KGgo...</code>. You can use it anywhere a normal image URL works, such as <code>&lt;img src&gt;</code>, CSS <code>url()</code> or a JSON field.</p>
+        </div>
+        <div class="panel">
+          <h3>Why is the Base64 bigger than my image?</h3>
+          <p>Base64 stores every 3 bytes as 4 text characters, so the result is about 33% larger, plus the short <code>data:image/...;base64,</code> prefix. The size panel shows the exact figures for each file.</p>
+        </div>
+        <div class="panel">
+          <h3>Should I use Base64 or URL-encoded SVG?</h3>
+          <p>For SVG, URL-encoding is usually smaller because the markup is already text. Choose Base64 if a tool you paste into does not accept the URL-encoded form.</p>
+        </div>
+        <div class="panel">
+          <h3>Why does my Markdown image not show on GitHub?</h3>
+          <p>GitHub and many other Markdown viewers remove <code>data:</code> URLs from images for safety. The Markdown output works in editors and static site tools that allow them.</p>
+        </div>
+        <div class="panel">
+          <h3>My Base64 will not decode. What can I check?</h3>
+          <p>The error names the first character that is not Base64 and its position. Common causes are text cut off while copying, or a <code>%</code> escape left in. Line breaks, missing <code>=</code> padding and the URL-safe alphabet are fixed for you. PNG, JPEG, GIF, WebP, AVIF, SVG, BMP and ICO show a preview. HEIC, TIFF and JPEG XL are recognised and can be downloaded, though most browsers cannot show them.</p>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -362,7 +419,7 @@
         <span>Your images never leave this page. No uploads and no tracking.</span>
       </p>
       <p>
-        Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a>
+        Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>
         &middot; <a href="https://github.com/asimcreative/image-to-base64">Source on GitHub</a>
         &middot; MIT License
       </p>
