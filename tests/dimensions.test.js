@@ -24,6 +24,12 @@ test('reads the size of each format from its header', () => {
   assert.deepEqual(dims(FIXTURES.svg), { width: 24, height: 16 });
 });
 
+test('JPEG sizes follow the EXIF orientation, as browsers display them', () => {
+  assert.deepEqual(dims(FIXTURES.jpegRotated), { width: 3024, height: 4032 });
+  assert.deepEqual(dims(FIXTURES.jpegRotatedLittleEndian), { width: 3024, height: 4032 });
+  assert.deepEqual(dims(FIXTURES.jpegMirrored), { width: 4032, height: 3024 }, 'a mirror without rotation keeps the size');
+});
+
 test('VP8L sizes use all 14 bits', () => {
   const webp = Uint8Array.from(FIXTURES.webpLossless);
   // width 1000 -> 999 = 0x3E7, height 600 -> 599 = 0x257

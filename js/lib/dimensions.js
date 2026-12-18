@@ -54,8 +54,45 @@ function ico(b) {
   return best;
 }
 
-/** @param {Uint8Array} b */
+/**
+ * EXIF orientation (1-8) from an APP1 segment body that starts at `start`
+ * with "Exif\0\0". Returns 1 (as stored) when there is no readable tag.
+ *
+ * @param {Uint8Array} b
+ * @param {number} start
+ * @param {number} end
+ */
+function exifOrientation(b, start, end) {
+  const t = start + 6; // TIFF header after "Exif\0\0"
+  if (t + 8 > end || String.fromCharCode(b[start], b[start + 1], b[start + 2], b[start + 3]) !== 'Exif' || b[start + 4] || b[start + 5]) return 1;
+  const little = b[t] === 0x49 && b[t + 1] === 0x49;
+  if (!little && !(b[t] === 0x4d && b[t + 1] === 0x4d)) return 1;
+  const r16 = (/** @type {number} */ o) => (little ? u16le(b, o) : u16be(b, o));
+  const r32 = (/** @type {number} */ o) => (little ? (u16le(b, o) | (u16le(b, o + 2) << 16)) >>> 0 : u32be(b, o));
+  if (r16(t + 2) !== 42) return 1;
+  const ifd = t + r32(t + 4);
+  if (ifd + 2 > end) return 1;
+  const count = r16(ifd);
+  for (let i = 0; i < count; i++) {
+    const entry = ifd + 2 + i * 12;
+    if (entry + 12 > end) break;
+    if (r16(entry) === 0x0112) {
+      const value = r16(entry + 8);
+      return value >= 1 && value <= 8 ? value : 1;
+    }
+  }
+  return 1;
+}
+
+/**
+ * JPEG size as browsers display it: photos from phones are often stored
+ * sideways with an EXIF orientation of 5 to 8, and browsers rotate them, so
+ * width and height are swapped for those.
+ *
+ * @param {Uint8Array} b
+ */
 function jpeg(b) {
+  let orientation = 1;
   let o = 2;
   while (o + 4 <= b.length) {
     if (b[o] !== 0xff) return null;
@@ -70,10 +107,12 @@ function jpeg(b) {
     }
     if (marker === 0xd9 || marker === 0xda) return null; // end of image or start of scan
     const length = u16be(b, o + 2);
+    if (marker === 0xe1 && orientation === 1) orientation = exifOrientation(b, o + 4, Math.min(o + 2 + length, b.length));
     const isFrame = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc;
     if (isFrame) {
       if (o + 9 > b.length) return null;
-      return size(u16be(b, o + 7), u16be(b, o + 5));
+      const stored = size(u16be(b, o + 7), u16be(b, o + 5));
+      return stored && orientation >= 5 ? { width: stored.height, height: stored.width } : stored;
     }
     if (length < 2) return null;
     o += 2 + length;
