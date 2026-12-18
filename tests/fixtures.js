@@ -99,10 +99,20 @@ function makeHeif(major, compatible, width, height) {
   return concat(ftyp, meta);
 }
 
+/**
+ * An APP1 segment with an EXIF orientation tag, in big-endian ("MM") or
+ * little-endian ("II") TIFF byte order.
+ */
+function makeExif(orientation, littleEndian = false) {
+  const w16 = littleEndian ? u16le : u16be;
+  const w32 = littleEndian ? u32le : u32be;
+  const tiff = concat(ascii(littleEndian ? 'II' : 'MM'), w16(42), w32(8), w16(1), w16(0x0112), w16(3), w32(1), w16(orientation), [0, 0], w32(0));
+  return concat([0xff, 0xe1], u16be(2 + 6 + tiff.length), ascii('Exif\0\0'), tiff);
+}
+
 /** JPEG markers up to and including a baseline frame header. */
-function makeJpeg(width, height, sof = 0xc0) {
+function makeJpeg(width, height, sof = 0xc0, exif = concat([0xff, 0xe1], u16be(16), ascii('Exif\0\0'), new Uint8Array(8))) {
   const app0 = concat([0xff, 0xe0], u16be(16), ascii('JFIF\0'), [1, 2, 0], u16be(72), u16be(72), [0, 0]);
-  const exif = concat([0xff, 0xe1], u16be(16), ascii('Exif\0\0'), new Uint8Array(8));
   const dqt = concat([0xff, 0xdb], u16be(67), [0], new Uint8Array(64).fill(1));
   const dht = concat([0xff, 0xc4], u16be(4), [0, 0]);
   const frame = concat([0xff, sof], u16be(17), [8], u16be(height), u16be(width), [3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1]);
@@ -128,6 +138,10 @@ export const FIXTURES = {
   gif87a: concat(ascii('GIF87a'), u16le(5), u16le(7), [0x80, 0, 0], [0, 0, 0, 255, 255, 255], [0x3b]),
   jpeg: makeJpeg(64, 48),
   jpegProgressive: makeJpeg(1920, 1080, 0xc2),
+  // A phone photo stored as 4032x3024 with "rotate 90 CW" (6) is shown as 3024x4032.
+  jpegRotated: makeJpeg(4032, 3024, 0xc0, makeExif(6)),
+  jpegRotatedLittleEndian: makeJpeg(4032, 3024, 0xc0, makeExif(8, true)),
+  jpegMirrored: makeJpeg(4032, 3024, 0xc0, makeExif(2, true)),
   webpLossless: fromBase64('UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='),
   webpLossy: fromBase64('UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA'),
   webpExtended: makeWebpExtended(400, 300),

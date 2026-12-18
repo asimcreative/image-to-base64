@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- JPEG width and height now follow the EXIF orientation tag. Phone photos are often stored sideways with an orientation of 5 to 8 and shown rotated by browsers, so the size readout and the `width`/`height` in the HTML and CSS snippets had the two values swapped, which stretched the image.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
