@@ -141,15 +141,25 @@ function webp(b) {
   return null;
 }
 
-/** AVIF and HEIC: the first "ispe" (image spatial extents) property. */
+/**
+ * AVIF and HEIC: the largest "ispe" (image spatial extents) property. A file
+ * lists one per item, and phones store a photo as a grid of 512 x 512 tiles
+ * plus a thumbnail, so the first one is often a tile.
+ *
+ * @param {Uint8Array} b
+ */
 function heif(b) {
+  /** @type {Size | null} */
+  let best = null;
   const end = Math.min(b.length - 16, 1 << 20);
   for (let i = 4; i <= end; i++) {
     if (b[i] === 0x69 && b[i + 1] === 0x73 && b[i + 2] === 0x70 && b[i + 3] === 0x65) {
-      return size(u32be(b, i + 8), u32be(b, i + 12));
+      const found = size(u32be(b, i + 8), u32be(b, i + 12));
+      if (found && (!best || found.width * found.height > best.width * best.height)) best = found;
+      i += 15;
     }
   }
-  return null;
+  return best;
 }
 
 /**

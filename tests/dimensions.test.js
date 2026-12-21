@@ -24,6 +24,10 @@ test('reads the size of each format from its header', () => {
   assert.deepEqual(dims(FIXTURES.svg), { width: 24, height: 16 });
 });
 
+test('a tiled HEIC reports the whole image, not one tile or the thumbnail', () => {
+  assert.deepEqual(dims(FIXTURES.heicTiled), { width: 4032, height: 3024 });
+});
+
 test('JPEG sizes follow the EXIF orientation, as browsers display them', () => {
   assert.deepEqual(dims(FIXTURES.jpegRotated), { width: 3024, height: 4032 });
   assert.deepEqual(dims(FIXTURES.jpegRotatedLittleEndian), { width: 3024, height: 4032 });

@@ -89,10 +89,10 @@ function makeIco() {
   );
 }
 
-/** ISO BMFF file start: ftyp box, then a meta box holding an ispe property. */
-function makeHeif(major, compatible, width, height) {
+/** ISO BMFF file start: ftyp box, then a meta box with an ispe property per size. */
+function makeHeif(major, compatible, ...sizes) {
   const ftyp = concat(u32be(16 + 4 * compatible.length), ascii('ftyp'), ascii(major), u32be(0), ...compatible.map(ascii));
-  const ispe = concat(u32be(20), ascii('ispe'), u32be(0), u32be(width), u32be(height));
+  const ispe = concat(...sizes.map(([width, height]) => concat(u32be(20), ascii('ispe'), u32be(0), u32be(width), u32be(height))));
   const ipco = concat(u32be(8 + ispe.length), ascii('ipco'), ispe);
   const iprp = concat(u32be(8 + ipco.length), ascii('iprp'), ipco);
   const meta = concat(u32be(12 + iprp.length), ascii('meta'), u32be(0), iprp);
@@ -148,8 +148,9 @@ export const FIXTURES = {
   bmp: makeBmp(2, 1),
   bmpTopDown: makeBmp(3, -4),
   ico: makeIco(),
-  avif: makeHeif('avif', ['mif1', 'avif', 'miaf'], 1200, 800),
-  heic: makeHeif('heic', ['mif1', 'heic'], 4032, 3024),
+  avif: makeHeif('avif', ['mif1', 'avif', 'miaf'], [1200, 800]),
+  heic: makeHeif('heic', ['mif1', 'heic'], [4032, 3024]),
+  heicTiled: makeHeif('heic', ['mif1', 'heic'], [512, 512], [4032, 3024], [320, 240]),
   svg: ascii(svgText),
   svgText,
 };

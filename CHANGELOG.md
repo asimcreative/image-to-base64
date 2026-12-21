@@ -6,6 +6,7 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- HEIC and AVIF files stored as a grid of tiles, as phone photos usually are, showed the size of one tile (often 512 x 512) instead of the whole image.
 - JPEG width and height now follow the EXIF orientation tag. Phone photos are often stored sideways with an orientation of 5 to 8 and shown rotated by browsers, so the size readout and the `width`/`height` in the HTML and CSS snippets had the two values swapped, which stretched the image.
 
 ## 1.0.0 - 2026-12-16
