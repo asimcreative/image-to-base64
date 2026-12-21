@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ### Fixed
 
+- Decoding a pasted CSS rule failed when the unquoted `url(data:...)` was followed by another bracket, for example `width:calc(100% - 2px)`: everything up to the last `)` was read as data. The matching bracket now ends the data URI.
+- Data URIs copied from JSON with escaped slashes (`data:image\/png;base64,...`, as PHP's `json_encode()` writes them) are now decoded instead of rejected as an invalid media type.
 - HEIC and AVIF files stored as a grid of tiles, as phone photos usually are, showed the size of one tile (often 512 x 512) instead of the whole image.
 - JPEG width and height now follow the EXIF orientation tag. Phone photos are often stored sideways with an orientation of 5 to 8 and shown rotated by browsers, so the size readout and the `width`/`height` in the HTML and CSS snippets had the two values swapped, which stretched the image.
 

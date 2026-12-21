@@ -178,7 +178,8 @@ export function svgToDataUri(svg) {
  * @param {string} input
  */
 export function extractCandidate(input) {
-  const text = String(input).trim();
+  // JSON may escape slashes (PHP's json_encode() does): data:image\/png;base64,...
+  const text = String(input).trim().replace(/\\\//g, '/');
   if (/^data:/i.test(text)) return stripTrailingWrapper(text);
 
   const at = text.search(/data:/i);
@@ -191,7 +192,7 @@ export function extractCandidate(input) {
     return end === -1 ? rest : rest.slice(0, end);
   }
   if (before === '(') {
-    const end = rest.lastIndexOf(')');
+    const end = closingBracket(rest);
     return end === -1 ? rest : rest.slice(0, end);
   }
   if (before === '<') {
@@ -200,6 +201,21 @@ export function extractCandidate(input) {
   }
   const space = rest.search(/[\s"'<>]/);
   return space === -1 ? rest : rest.slice(0, space);
+}
+
+/**
+ * Index of the ")" that closes a bracket opened just before the text, so
+ * pairs inside an URL-encoded SVG such as rotate(45) are skipped. -1 if none.
+ *
+ * @param {string} text
+ */
+function closingBracket(text) {
+  let depth = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '(') depth++;
+    else if (text[i] === ')' && depth-- === 0) return i;
+  }
+  return -1;
 }
 
 /** Drops a closing quote or bracket copied along with a data URI. */

@@ -114,6 +114,22 @@ test('extractCandidate keeps brackets that belong to an URL-encoded SVG', () => 
   assert.equal(extractCandidate(uri), uri);
 });
 
+test('extractCandidate stops at the bracket that closes an unquoted url()', () => {
+  const png = 'data:image/png;base64,iVBORw0KGgo=';
+  assert.equal(extractCandidate(`.a{background:url(${png}) no-repeat;width:calc(100% - 2px)}`), png);
+  assert.equal(extractCandidate(`![logo](${png}) and [a link](https://example.com)`), png);
+  const svg = "data:image/svg+xml,%3Csvg%3E%3Cg transform='rotate(45)'/%3E%3C/svg%3E";
+  assert.equal(extractCandidate(`.a{background:url(${svg});color:rgb(0 0 0)}`), svg);
+});
+
+test('extractCandidate undoes the slashes escaped in JSON', () => {
+  const uri = 'data:image/png;base64,iVBORw0KGgo/abc=';
+  const json = JSON.stringify({ logo: uri }).replaceAll('/', '\\/'); // what PHP's json_encode() writes
+  assert.ok(json.includes('image\\/png'));
+  assert.equal(extractCandidate(json), uri);
+  assert.equal(extractCandidate(uri.replaceAll('/', '\\/')), uri);
+});
+
 test('extractCandidate trims quotes around bare Base64', () => {
   assert.equal(extractCandidate('"aGVsbG8="'), 'aGVsbG8=');
   assert.equal(extractCandidate("'aGVsbG8=',"), 'aGVsbG8=');
