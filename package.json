@@ -1,6 +1,6 @@
 {
   "name": "image-to-base64",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Image to Base64 converter and Base64 to image decoder. Create data URIs, CSS background and HTML img snippets, convert many images at once, and decode Base64 back to a downloadable image. Runs entirely in the browser.",
   "type": "module",
   "private": true,
