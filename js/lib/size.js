@@ -18,8 +18,13 @@ export function formatBytes(bytes) {
     value /= 1024;
     unit++;
   }
-  const digits = value >= 100 ? 0 : value >= 10 ? 1 : 2;
-  return `${Number(value.toFixed(digits))} ${units[unit]}`;
+  const round = (v) => Number(v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2));
+  // 1023.99 KB rounds up to 1024 KB: show it as 1 MB instead.
+  if (round(value) >= 1024 && unit < units.length - 1) {
+    value /= 1024;
+    unit++;
+  }
+  return `${round(value)} ${units[unit]}`;
 }
 
 /**
